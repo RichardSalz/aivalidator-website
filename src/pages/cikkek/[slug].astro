@@ -1,0 +1,123 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourceList from '../../components/SourceList.astro';
+import { t, formatDate, type StringKey } from '../../i18n';
+import { getArticles, getGuide, guideHref, slugOf, type ArticleEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getArticles('hu');
+  return articles.map((entry) => ({ params: { slug: slugOf(entry) }, props: { entry } }));
+}
+
+interface Props {
+  entry: ArticleEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const guide = await getGuide('hu');
+const related = guide.filter((m) => data.relatedGuide.includes(m.data.translationKey));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    inLanguage: data.lang,
+    datePublished: data.date.toISOString().slice(0, 10),
+    ...(data.updated && { dateModified: data.updated.toISOString().slice(0, 10) }),
+  },
+];
+---
+
+<Base title={data.title} description={data.description} jsonLd={jsonLd}>
+  <article class="container article">
+    <a href="/cikkek/" class="back">← {t('articles.back')}</a>
+    <div class="meta">
+      <span class="badge">{t(`articles.type.${data.type}` as StringKey)}</span>
+      {data.type !== 'news' && <span class="badge badge--accent">{t('articles.ourView')}</span>}
+      <span class="muted">
+        {t('articles.published')}: <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+      </span>
+      {
+        data.updated && (
+          <span class="muted">
+            {t('articles.updated')}: <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time>
+          </span>
+        )
+      }
+    </div>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.description}</p>
+
+    <div class="prose">
+      <Content />
+
+      {
+        related.length > 0 && (
+          <aside class="related">
+            <h2>{t('articles.relatedGuide')}</h2>
+            <ul>
+              {related.map((m) => (
+                <li>
+                  <a href={guideHref(m)}>{m.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+
+      <SourceList sources={data.sources} />
+      <p class="note muted">{t('articles.ourViewNote')}</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+  }
+  h1 {
+    max-width: 24ch;
+    font-size: var(--text-2xl);
+  }
+  .lead {
+    margin-bottom: var(--space-6);
+  }
+  .related {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .related h2 {
+    font-size: var(--text-lg);
+    margin-top: 0;
+  }
+  .related ul {
+    margin: 0;
+  }
+  .note {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+  }
+</style>

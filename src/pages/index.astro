@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideList from '../components/GuideList.astro';
+import { getGuide } from '../lib/content';
+
+const modules = await getGuide('hu');
+
+// TODO: review the dates and claims in "now" before launch (they come from the 30 Oct plan).
+const now = [
+  {
+    when: '2025 februárja óta',
+    title: 'MI-jártasság',
+    body: 'Ha a munkatársak MI-t használnak a munkájukhoz, a cégnek intézkedéseket kell tennie az MI-jártasságuk támogatására.',
+    href: '/utmutato/mi-jartassag/',
+  },
+  {
+    when: '2026 augusztusa óta',
+    title: 'Átláthatóság',
+    body: 'Akinek a weboldalán chatbot válaszol, jeleznie kell, hogy a látogató mesterséges intelligenciával beszél.',
+    href: '/utmutato/atlathatosag/',
+  },
+  {
+    when: '2027-re és 2028-ra halasztva',
+    title: 'Nagy kockázatú rendszerek',
+    body: 'A legnehezebb dokumentációs kötelezettségek, például a toborzásban használt MI esetén, később lépnek életbe.',
+    href: '/utmutato/kockazati-kategoriak/',
+  },
+];
+
+const principles = [
+  {
+    title: 'Közérthetően',
+    body: 'Jogi szakzsargon helyett hétköznapi nyelven írunk, a kisvállalkozások mindennapi helyzeteiből kiindulva.',
+  },
+  {
+    title: 'Forrásokkal',
+    body: 'Az útmutató minden fejezete megadja a forrásait és azt, mikor ellenőriztük utoljára. A saját véleményünket külön jelöljük.',
+  },
+  {
+    title: 'Nem ügyvédi iroda',
+    body: 'Magyarázunk, képzünk és gyakorlati segítséget adunk. Ha egy kérdés jogi szakértelmet igényel, ügyvédhez irányítjuk.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">EU AI Act közérthetően</span>
+      <h1>Használja a mesterséges intelligenciát biztonságosan és&nbsp;jogszerűen.</h1>
+      <p class="lead">
+        Közérthető útmutató magyar kis- és középvállalkozásoknak arról, mit jelent az EU mesterséges intelligenciáról
+        szóló rendelete (AI Act) a mindennapi munkában, például ha a munkatársak ChatGPT-t használnak.
+      </p>
+      <div class="actions">
+        <a href="/utmutato/" class="button button--primary">Az útmutató</a>
+        <a href="/kepzes/" class="button button--secondary">Képzés cégeknek</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Mi vonatkozik már most a cégekre?</h2>
+      <p class="lead">
+        A nagy megfelelési kötelezettségeket elhalasztották, de a mindennapi MI-használatot érintő szabályok egy része már
+        méretétől függetlenül minden cégre vonatkozik.
+      </p>
+      <ul class="cards">
+        {
+          now.map((item) => (
+            <li class="card">
+              <span class="badge badge--accent">{item.when}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <a href={item.href}>Bővebben →</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Az útmutató</h2>
+          <p class="lead">Rövid fejezetek az AI Act legfontosabb kérdéseiről, kisvállalkozások szemszögéből.</p>
+        </div>
+        <a href="/utmutato/" class="button button--secondary">Összes fejezet</a>
+      </div>
+      <GuideList modules={modules} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Hogyan dolgozunk</h2>
+      <ul class="principles">
+        {
+          principles.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow">2027 elejétől</span>
+          <h2>MI-képzés csapatoknak</h2>
+          <p>
+            Gyakorlati, élő online képzés arról, hogyan használják a munkatársak a ChatGPT-t és más MI-eszközöket
+            biztonságosan és jogszerűen. Árainkat nyilvánosan közöljük.
+          </p>
+        </div>
+        <a href="/kepzes/" class="button button--primary">Részletek</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-8);
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, var(--color-accent-soft), transparent 70%),
+      var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .hero h1 {
+    max-width: 18ch;
+  }
+  .hero .lead {
+    margin-bottom: var(--space-6);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .cards,
+  .principles {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-5);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .card h3 {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .card p {
+    color: var(--color-ink-muted);
+    flex: 1;
+  }
+  .card a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .section-head .lead {
+    margin-bottom: 0;
+  }
+
+  .principles li {
+    border-top: 3px solid var(--color-accent);
+    padding-top: var(--space-4);
+  }
+  .principles h3 {
+    margin-bottom: var(--space-2);
+  }
+  .principles p {
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--color-accent-soft);
+    margin-bottom: var(--space-7);
+  }
+  .cta > div {
+    max-width: var(--measure);
+  }
+  .cta h2 {
+    margin-bottom: var(--space-3);
+  }
+  .cta p {
+    margin: 0;
+  }
+</style>

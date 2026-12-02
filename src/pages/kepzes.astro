@@ -1,0 +1,41 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config';
+
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Érdeklődés a képzés iránt')}`;
+---
+
+<Page
+  title="MI-képzés cégeknek"
+  eyebrow="2027 elejétől"
+  lead="Gyakorlati, élő online képzés csapatoknak arról, hogyan használják a ChatGPT-t és más MI-eszközöket biztonságosan és jogszerűen."
+>
+  <h2>Miért most?</h2>
+  <p>
+    2025 februárja óta minden cégnek, amelynek munkatársai mesterséges intelligenciát használnak a munkájukhoz,
+    intézkedéseket kell tennie az MI-jártasságuk támogatására (AI Act, 4. cikk). Egy jól felépített képzés ennek
+    kézenfekvő módja, és közben a mindennapi munkát is biztonságosabbá teszi.
+  </p>
+  <p><a href="/utmutato/mi-jartassag/">Bővebben az MI-jártasságról az útmutatóban →</a></p>
+
+  <h2>Amit tervezünk</h2>
+  <p>A képzés részleteit az első partnercégekkel közösen véglegesítjük. Ami biztos:</p>
+  <ul>
+    <li>élő, online alkalmak, a cég saját csapatának;</li>
+    <li>azokra az MI-eszközökre szabva, amelyeket a munkatársak ténylegesen használnak;</li>
+    <li>gyakorlati szabályok, például hogy milyen adat kerülhet a ChatGPT-be és milyen nem;</li>
+    <li>magyarul, közérthetően, jogi szakzsargon nélkül.</li>
+  </ul>
+
+  <h2>Nyilvános árak</h2>
+  <p>
+    Árainkat nyilvánosan közöljük, amint véglegesek. Nem kell hozzá konzultációt kérnie, és nem kell e-mailt írnia
+    azért, hogy megtudja, mennyibe kerül.
+  </p>
+
+  <h2>Érdekli?</h2>
+  <p>
+    Írjon nekünk, és amint indul a képzés, elsőként értesítjük.
+  </p>
+  <p><a class="button button--primary" href={mailto}>Írjon nekünk</a></p>
+</Page>

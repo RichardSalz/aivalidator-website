@@ -1,0 +1,63 @@
+---
+// TODO: a draft. Fill in the bracketed company details (src/site.config.ts) and have it
+// checked (ideally by the legal partner) before launch.
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config';
+
+const { company, hosting } = site;
+const updated = '2026. december 2.';
+---
+
+<Page title="Adatkezelési tájékoztató" lead={`Hatályos: ${updated}`}>
+  <h2>Az adatkezelő</h2>
+  <p>
+    {company.name}<br />
+    Székhely: {company.seat}<br />
+    Cégjegyzékszám: {company.registrationNumber}<br />
+    Adószám: {company.taxNumber}<br />
+    E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+
+  <h2>Röviden</h2>
+  <p>
+    Az aivalidator.hu weboldal jelenleg nem gyűjt személyes adatot: nincs regisztráció, űrlap vagy
+    hírlevél-feliratkozás, nem használunk sütiket (cookie-kat), és nem mérjük a látogatottságot. A betűtípusokat és
+    minden más fájlt a saját tárhelyünkről töltjük be, így az oldal megnyitásakor harmadik fél nem kap adatot.
+  </p>
+
+  <h2>Szervernaplók</h2>
+  <p>
+    A tárhelyszolgáltató ({hosting.name}) a weboldal működtetése és biztonsága érdekében technikai naplót vezet, amely
+    tartalmazhatja a látogató IP-címét, a látogatás időpontját és a megnyitott oldal címét. Ezeket az adatokat kizárólag
+    a szolgáltatás biztonságos működtetéséhez használjuk (jogalap: jogos érdek, GDPR 6. cikk (1) f) pont), és a
+    tárhelyszolgáltató [megőrzési idő] után törli.
+  </p>
+
+  <h2>Kapcsolatfelvétel e-mailben</h2>
+  <p>
+    Ha e-mailt ír nekünk, az e-mail-címét, nevét és az üzenet tartalmát a megkeresés megválaszolásához kezeljük
+    (jogalap: jogos érdek, GDPR 6. cikk (1) f) pont). Az üzeneteket a kapcsolat lezárását követően [megőrzési idő]
+    elteltével töröljük, hacsak jogszabály hosszabb megőrzést nem ír elő.
+  </p>
+
+  <h2>Az Ön jogai</h2>
+  <p>Az adatkezeléssel kapcsolatban Önt megilleti:</p>
+  <ul>
+    <li>a hozzáférés joga (tájékoztatást kérhet a kezelt adatairól);</li>
+    <li>a helyesbítéshez és a törléshez való jog;</li>
+    <li>az adatkezelés korlátozásához való jog;</li>
+    <li>a tiltakozáshoz való jog.</li>
+  </ul>
+  <p>
+    Kérését a fenti e-mail-címen jelezheti; legkésőbb egy hónapon belül válaszolunk. Ha úgy érzi, hogy megsértettük az
+    adatvédelmi jogait, panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (<a
+      href="https://naih.hu">naih.hu</a
+    >), vagy bírósághoz fordulhat.
+  </p>
+
+  <h2>Változások</h2>
+  <p>
+    Ha a weboldal új funkciót kap (például hírlevelet vagy önellenőrző kérdőívet), ezt a tájékoztatót előtte
+    frissítjük.
+  </p>
+</Page>

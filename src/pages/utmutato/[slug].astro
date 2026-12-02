@@ -1,0 +1,239 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourceList from '../../components/SourceList.astro';
+import { t, formatDate, type StringKey } from '../../i18n';
+import { getGuide, guideHref, slugOf, type GuideEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const modules = await getGuide('hu');
+  return modules.map((entry, i) => ({
+    params: { slug: slugOf(entry) },
+    props: { entry, prev: modules[i - 1], next: modules[i + 1] },
+  }));
+}
+
+interface Props {
+  entry: GuideEntry;
+  prev?: GuideEntry;
+  next?: GuideEntry;
+}
+
+const { entry, prev, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const reviewKey: Record<string, StringKey> = {
+  draft: 'guide.review.draft',
+  'in-review': 'guide.review.inReview',
+  reviewed: 'guide.review.reviewed',
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.summary,
+    inLanguage: data.lang,
+    ...(data.lastChecked && { dateModified: data.lastChecked.toISOString().slice(0, 10) }),
+  },
+];
+---
+
+<Base title={data.title} description={data.summary} jsonLd={jsonLd} noindex={data.placeholder}>
+  <article>
+    <header class="module-header">
+      <div class="container">
+        <a href="/utmutato/" class="back">← {t('guide.back')}</a>
+        <span class="eyebrow">{data.order}. {t('guide.module')}</span>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <div class="meta">
+          {data.jurisdiction.map((j) => <span class="badge">{t(`guide.jurisdiction.${j}` as StringKey)}</span>)}
+          {
+            data.placeholder ? (
+              <span class="badge badge--warn">{t('guide.placeholder.badge')}</span>
+            ) : (
+              <>
+                {data.lastChecked && (
+                  <span class="muted">
+                    {t('guide.lastChecked')}: <time datetime={data.lastChecked.toISOString()}>{formatDate(data.lastChecked)}</time>
+                  </span>
+                )}
+                {data.review && (
+                  <span class:list={['badge', data.review.status === 'reviewed' && 'badge--accent']}>
+                    {t(reviewKey[data.review.status])}
+                    {data.review.status === 'reviewed' && data.review.date && ` · ${formatDate(data.review.date)}`}
+                  </span>
+                )}
+              </>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="container body">
+      {
+        data.placeholder ? (
+          <div class="placeholder">
+            <h2>{t('guide.placeholder.title')}</h2>
+            <p>{t('guide.placeholder.body')}</p>
+            <p>
+              <a href="/utmutato/" class="button button--secondary">
+                {t('guide.back')}
+              </a>
+            </p>
+          </div>
+        ) : (
+          <div class="prose">
+            <Content />
+          </div>
+        )
+      }
+
+      <div class="prose">
+        <SourceList sources={data.sources} />
+
+        {
+          data.changelog.length > 0 && (
+            <section class="changelog" aria-labelledby="changelog-heading">
+              <h2 id="changelog-heading">{t('guide.changelog')}</h2>
+              <ul>
+                {data.changelog.map((c) => (
+                  <li>
+                    <time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <p class="disclaimer muted">{t('disclaimer.short')}</p>
+      </div>
+
+      <nav class="pager" aria-label={t('guide.title')}>
+        {
+          prev ? (
+            <a href={guideHref(prev)} class="pager-link">
+              <span class="muted">← {t('guide.prev')}</span>
+              <span>{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={guideHref(next)} class="pager-link pager-link--next">
+              <span class="muted">{t('guide.next')} →</span>
+              <span>{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .module-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+  .eyebrow {
+    display: block;
+  }
+  h1 {
+    max-width: 24ch;
+    font-size: var(--text-2xl);
+  }
+  @media (min-width: 48rem) {
+    h1 {
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+    }
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+  }
+  .body {
+    padding-block: var(--space-7);
+  }
+  .placeholder {
+    max-width: var(--measure);
+    padding: var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .placeholder h2 {
+    font-size: var(--text-xl);
+  }
+  .placeholder p:last-child {
+    margin-bottom: 0;
+  }
+  .changelog {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+  }
+  .changelog h2 {
+    font-size: var(--text-lg);
+  }
+  .disclaimer {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .pager-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .pager-link .muted {
+    font-weight: 400;
+    font-size: var(--text-sm);
+  }
+  .pager-link--next {
+    text-align: right;
+    grid-column: 2;
+  }
+  @media (max-width: 47.99rem) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-link--next {
+      grid-column: 1;
+    }
+  }
+</style>

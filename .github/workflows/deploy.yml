@@ -1,0 +1,47 @@
+name: Build and publish
+
+# Builds the static site and commits the result to the `deploy` branch.
+# The hosting account clones that branch; its root is the website.
+
+on:
+  push:
+    branches: [main]
+  # Daily rebuild, so articles dated for today go live without a push.
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Regular commits (no force-push), so `git pull` on the hosting side always fast-forwards.
+      # If the build output did not change, nothing is committed.
+      - name: Publish to the deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          enable_jekyll: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          full_commit_message: 'Build from ${{ github.sha }}'

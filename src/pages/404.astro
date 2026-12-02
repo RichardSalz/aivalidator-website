@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+---
+
+<Base title={t('notFound.title')} noindex>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1>{t('notFound.title')}</h1>
+      <p class="lead">{t('notFound.body')}</p>
+      <p class="actions">
+        <a href="/" class="button button--primary">{t('notFound.home')}</a>
+        <a href="/utmutato/" class="button button--secondary">{t('nav.guide')}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

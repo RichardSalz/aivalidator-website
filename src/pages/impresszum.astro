@@ -1,0 +1,32 @@
+---
+// TODO: fill in the bracketed values in src/site.config.ts before launch.
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config';
+
+const { company, hosting } = site;
+---
+
+<Page title="Impresszum">
+  <h2>Szolgáltató</h2>
+  <p>
+    {company.name}<br />
+    Székhely: {company.seat}<br />
+    Cégjegyzékszám: {company.registrationNumber}<br />
+    Adószám: {company.taxNumber}<br />
+    Képviseli: {company.representative}<br />
+    E-mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+
+  <h2>Tárhelyszolgáltató</h2>
+  <p>
+    {hosting.name}<br />
+    Cím: {hosting.address}<br />
+    Elérhetőség: {hosting.contact}
+  </p>
+
+  <h2>Jogi nyilatkozat</h2>
+  <p>
+    A weboldal tartalma tájékoztató jellegű, és nem minősül jogi tanácsadásnak. Bár mindent megteszünk a tartalom
+    pontosságáért, és forrásainkat minden fejezetnél megadjuk, konkrét jogi kérdésben forduljon ügyvédhez.
+  </p>
+</Page>

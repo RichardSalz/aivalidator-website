@@ -1,0 +1,16 @@
+# The fixed list of article tags. Articles may only use these ids.
+
+- id: ai-act
+  label: AI Act
+- id: mi-jartassag
+  label: MI-jártasság
+- id: atlathatosag
+  label: Átláthatóság
+- id: adatvedelem
+  label: Adatvédelem
+- id: chatgpt
+  label: ChatGPT
+- id: hataridok
+  label: Határidők
+- id: magyarorszag
+  label: Magyarország

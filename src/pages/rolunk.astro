@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../site.config';
+---
+
+<Page
+  title="Rólunk"
+  lead="Az aiValidator abban segít a magyar kis- és középvállalkozásoknak, hogy a mesterséges intelligenciát biztonságosan és jogszerűen használják."
+>
+  <h2>Mit csinálunk</h2>
+  <p>
+    Közérthető útmutatót írunk az EU mesterséges intelligenciáról szóló rendeletéről (AI Act), hetente cikkekben
+    követjük a változásokat, és 2027 elejétől képzést tartunk cégeknek. A célunk, hogy a megfelelés ne félelem legyen,
+    hanem a jó MI-használat természetes következménye.
+  </p>
+
+  <h2>Nem vagyunk ügyvédi iroda</h2>
+  <p>
+    Magyarázunk, képzünk és gyakorlati segítséget adunk, de nem adunk jogi tanácsot. Ha egy kérdés jogi szakértelmet
+    igényel, ügyvédhez irányítjuk.
+  </p>
+
+  <h2>Hogyan dolgozunk</h2>
+  <ul>
+    <li>
+      <strong>Forrásokkal.</strong> Az útmutató minden fejezete megadja a forrásait, azt, mikor ellenőriztük utoljára,
+      és hogy átesett-e szakmai ellenőrzésen.
+    </li>
+    <li>
+      <strong>A véleményt jelöljük.</strong> A cikkekben a saját értékelésünket egyértelműen elkülönítjük a tényektől.
+    </li>
+    <li>
+      <strong>Nyilvános árak.</strong> Amit árulunk, annak az árát előre közöljük.
+    </li>
+    <li>
+      <strong>Adatvédelem.</strong> Ez a weboldal nem használ sütiket és nem követi a látogatókat.
+    </li>
+  </ul>
+
+  <!-- TODO: confirm this matches how AI is actually used in content production. -->
+  <h2>Hogyan használunk mesterséges intelligenciát</h2>
+  <p>
+    Munkánk során mi is használunk MI-eszközöket, például szövegvázlatokhoz és források kereséséhez. Minden közzétett
+    tartalmat ember ellenőriz, és a tényeket elsődleges forrásokkal vetjük össze.
+  </p>
+
+  <h2>Kapcsolat</h2>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Page>

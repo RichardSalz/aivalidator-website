@@ -1,0 +1,30 @@
+---
+// A simple text page: header band plus a readable column.
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  lead?: string;
+  eyebrow?: string;
+}
+const { title, description, lead, eyebrow } = Astro.props;
+---
+
+<Base title={title} description={description ?? lead}>
+  <PageHeader title={title} lead={lead} eyebrow={eyebrow} />
+  <section class="section--tight">
+    <div class="container">
+      <div class="prose page-body">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-body {
+    padding-bottom: var(--space-7);
+  }
+</style>

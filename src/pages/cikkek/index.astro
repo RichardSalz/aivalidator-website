@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { t, formatDate, type StringKey } from '../../i18n';
+import { getArticles, articleHref } from '../../lib/content';
+
+const articles = await getArticles('hu');
+---
+
+<Base title={t('articles.title')} description={t('articles.lead')}>
+  <PageHeader title={t('articles.title')} lead={t('articles.lead')} />
+  <section class="section--tight">
+    <div class="container">
+      {
+        articles.length === 0 ? (
+          <p class="empty">{t('articles.empty')}</p>
+        ) : (
+          <ul class="list">
+            {articles.map((a) => (
+              <li>
+                <div class="meta">
+                  <span class="badge">{t(`articles.type.${a.data.type}` as StringKey)}</span>
+                  <time class="muted" datetime={a.data.date.toISOString()}>
+                    {formatDate(a.data.date)}
+                  </time>
+                </div>
+                <h2>
+                  <a href={articleHref(a)}>{a.data.title}</a>
+                </h2>
+                <p class="muted">{a.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .empty {
+    padding: var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    max-width: var(--measure);
+    margin-bottom: var(--space-7);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-7);
+    max-width: var(--measure);
+  }
+  .list li {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .meta {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+  h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+  h2 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--color-accent);
+  }
+  .list p {
+    margin: 0;
+  }
+</style>

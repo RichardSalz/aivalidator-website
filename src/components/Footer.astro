@@ -1,0 +1,84 @@
+---
+import Wordmark from './Wordmark.astro';
+import { t } from '../i18n';
+import { site } from '../site.config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="brand">
+      <Wordmark />
+      <p class="muted tagline">{t('site.tagline')}</p>
+    </div>
+
+    <nav aria-label={t('footer.legal')}>
+      <h2 class="heading">{t('footer.legal')}</h2>
+      <ul>
+        <li><a href="/adatkezeles/">{t('footer.privacy')}</a></li>
+        <li><a href="/impresszum/">{t('footer.imprint')}</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="heading">{t('footer.contact')}</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <p class="disclaimer">{t('footer.disclaimer')}</p>
+    <p class="muted">© {year} aiValidator. {t('footer.copyright')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding-block: var(--space-7) var(--space-5);
+    font-size: var(--text-sm);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .tagline {
+    margin-top: var(--space-3);
+  }
+  .heading {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-3);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li + li {
+    margin-top: var(--space-2);
+  }
+  .bottom {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .disclaimer {
+    max-width: var(--measure);
+  }
+  .bottom p:last-child {
+    margin: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+</style>

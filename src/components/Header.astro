@@ -1,0 +1,171 @@
+---
+import Wordmark from './Wordmark.astro';
+import { t } from '../i18n';
+
+const links = [
+  { href: '/utmutato/', label: t('nav.guide') },
+  { href: '/cikkek/', label: t('nav.articles') },
+  { href: '/kepzes/', label: t('nav.training') },
+  { href: '/rolunk/', label: t('nav.about') },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<a class="skip-link" href="#main">{t('nav.skip')}</a>
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="home-link" aria-label={`aiValidator – ${t('nav.home')}`}>
+      <Wordmark />
+    </a>
+
+    <nav aria-label={t('nav.label')} class="nav-desktop">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Mobile menu: a <details> element, so it works without JavaScript. -->
+    <details class="nav-mobile">
+      <summary>
+        <span>{t('nav.menu')}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </summary>
+      <nav aria-label={t('nav.label')}>
+        <ul>
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    z-index: 10;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: var(--space-3);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    position: relative;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    gap: var(--space-5);
+  }
+  .home-link {
+    text-decoration: none;
+    padding-block: var(--space-2);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav a:hover {
+    color: var(--color-accent);
+  }
+  nav a[aria-current='page'] {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    gap: var(--space-6);
+  }
+  .nav-desktop a {
+    padding-block: var(--space-2);
+    border-bottom: 2px solid transparent;
+  }
+  .nav-desktop a[aria-current='page'] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .nav-mobile {
+    display: none;
+  }
+  .nav-mobile summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+  }
+  .nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-mobile[open] summary {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .nav-mobile nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+    z-index: 5;
+  }
+  .nav-mobile li a {
+    display: block;
+    padding: var(--space-4) var(--gutter);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 47.99rem) {
+    .nav-desktop {
+      display: none;
+    }
+    .nav-mobile {
+      display: block;
+    }
+  }
+</style>

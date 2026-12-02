@@ -1,0 +1,17 @@
+# Typical company situations. Guide modules and articles point at these ids
+# (appliesTo), and the self-check and packages will reuse them later.
+
+- id: staff-chatgpt
+  description: A munkatársak ChatGPT-t vagy hasonló MI-eszközt használnak a munkájukhoz.
+
+- id: client-data-in-ai
+  description: Ügyfél- vagy személyes adatok kerülnek MI-eszközökbe.
+
+- id: website-chatbot
+  description: A cég weboldalán vagy ügyfélszolgálatán MI-alapú chatbot működik.
+
+- id: ai-content-published
+  description: A cég MI-vel készült szöveget, képet vagy videót tesz közzé.
+
+- id: ai-in-hiring
+  description: A cég MI-t használ a toborzásban vagy a munkavállalók értékelésében.

@@ -1,0 +1,56 @@
+# One entry per obligation. Guide modules, articles and (later) survey rules and
+# templates reference these ids, so a rule change shows everything to update.
+#
+# status: in-force | delayed | proposed
+# jurisdiction: eu | hu | nl
+#
+# TODO: verify every date and status against the sources before a guide module
+# that relies on it is published.
+
+- id: art4-literacy
+  title: MI-jártasság támogatása
+  reference: (EU) 2024/1689 rendelet, 4. cikk
+  appliesTo: [provider, deployer]
+  from: 2025-02-02
+  status: in-force
+  jurisdiction: eu
+
+- id: art5-prohibited
+  title: Tiltott MI-gyakorlatok
+  reference: (EU) 2024/1689 rendelet, 5. cikk
+  appliesTo: [provider, deployer]
+  from: 2025-02-02
+  status: in-force
+  jurisdiction: eu
+
+- id: art50-chatbot-disclosure
+  title: Tájékoztatás arról, hogy a felhasználó MI-vel kommunikál
+  reference: (EU) 2024/1689 rendelet, 50. cikk
+  appliesTo: [provider, deployer]
+  from: 2026-08-02
+  status: in-force
+  jurisdiction: eu
+
+- id: art50-content-labelling
+  title: MI-vel létrehozott tartalom megjelölése
+  reference: (EU) 2024/1689 rendelet, 50. cikk
+  appliesTo: [provider, deployer]
+  from: 2026-12-02
+  status: in-force
+  jurisdiction: eu
+
+- id: high-risk-deployer
+  title: Nagy kockázatú MI-rendszerek alkalmazóinak kötelezettségei
+  reference: (EU) 2024/1689 rendelet, 26. cikk; (EU) 2026/1744 rendelet (Digital Omnibus)
+  appliesTo: [deployer]
+  from: 2027-12-02
+  status: delayed
+  jurisdiction: eu
+
+- id: hu-implementing-act
+  title: A magyar végrehajtási szabályok
+  reference: 2025. évi LXXV. törvény; 344/2025. Korm. rendelet
+  appliesTo: [provider, deployer]
+  from: 2025-12-01
+  status: in-force
+  jurisdiction: hu

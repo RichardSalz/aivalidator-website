@@ -1,0 +1,30 @@
+---
+// Interim wordmark: "ai" bold in the accent colour, "Validator" regular in ink.
+interface Props {
+  size?: 'md' | 'lg';
+}
+const { size = 'md' } = Astro.props;
+---
+
+<span class:list={['wordmark', `wordmark--${size}`]}><span class="ai">ai</span>Validator</span>
+
+<style>
+  .wordmark {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .wordmark--md {
+    font-size: 1.45rem;
+  }
+  .wordmark--lg {
+    font-size: 2rem;
+  }
+  .ai {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+</style>
