@@ -5,22 +5,25 @@ Static website for [aivalidator.hu](https://aivalidator.hu): a plain-language gu
 ## How publishing works
 
 ```
-push to main ──► GitHub Action builds the site ──► commits the result to the `deploy` branch
+push to main ──► GitHub Action builds the site ──► commits the result into site/ on main
                                                               │
                          WePanel "Git Version Control" ◄──────┘  (Update from Remote)
+                         domain document root = <clone>/site
 ```
 
-- **`main`** holds the source. Edit content here.
-- **`deploy`** holds only the built website, at the branch root. Never edit it by hand: every build overwrites it.
+- **`src/`, `public/` and the rest** are the source. Edit content here.
+- **`site/`** is the built website. Never edit it by hand: every build replaces it. The Action is the only thing that writes to it.
 - The Action also runs daily at 04:00 UTC, so an article with today's date goes live without a push. If nothing changed, it commits nothing.
+- Because the Action commits to `main`, run `git pull --rebase` before pushing local work.
 
 ### First-time hosting setup (WePanel)
 
 1. **Git Version Control → Create**, with "Clone a Repository" switched on.
    - Clone URL: `https://github.com/RichardSalz/aivalidator-website.git` (the repo is public, so no key is needed)
-   - Repository path: the folder the domain serves (for example `public_html`). It must be empty when cloning.
-2. After cloning, open **Manage**, set the checked-out branch to **`deploy`**, and save.
-3. Open `https://aivalidator.hu`. If the panel doesn't let you clone into the served folder, clone anywhere and point the domain's document root at the clone. Or tell Claude, and a `.cpanel.yml` copy step can be added instead.
+   - Repository path: any folder, e.g. `aivalidator-website`. Branch: `main`.
+2. In the domain settings, set aivalidator.hu's **document root** to `<clone folder>/site`.
+
+The source code and `.git` stay outside the web root, so they're never served.
 
 ### Publishing a change
 

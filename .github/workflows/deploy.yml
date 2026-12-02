@@ -1,11 +1,13 @@
 name: Build and publish
 
-# Builds the static site and commits the result to the `deploy` branch.
-# The hosting account clones that branch; its root is the website.
+# Builds the static site and commits the result into the `site/` folder on main.
+# The hosting account clones main; the domain's document root is `<clone>/site`.
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'site/**'
   # Daily rebuild, so articles dated for today go live without a push.
   schedule:
     - cron: '0 4 * * *'
@@ -23,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         with:
@@ -33,15 +37,18 @@ jobs:
 
       - run: npm run build
 
-      # Regular commits (no force-push), so `git pull` on the hosting side always fast-forwards.
-      # If the build output did not change, nothing is committed.
-      - name: Publish to the deploy branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: deploy
-          publish_dir: ./dist
-          enable_jekyll: true
-          user_name: github-actions[bot]
-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
-          full_commit_message: 'Build from ${{ github.sha }}'
+      # Commits made with the built-in token don't trigger this workflow again.
+      - name: Commit the built site into site/
+        run: |
+          rm -rf site
+          cp -r dist site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "The built site did not change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Build site from ${GITHUB_SHA::7}"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -7,7 +7,7 @@ Built on the **Technical Baseline** (Claude Doc, 3 Nov 2026) and the **Plan & 6-
 - **Scope now:** a static site only. Menu structure, the plain-language guide (knowledge base part 1, placeholders until the texts are written), and simple pages for articles, training, about, privacy and the impresszum. No survey, no backend, no newsletter.
 - **Brand:** an interim text wordmark only. The name and logo will probably change; the domain stays aivalidator.hu.
 - **URLs:** Hungarian at the root (`/utmutato/`, `/cikkek/`…); English later under `/en/`.
-- **Hosting:** shared hosting (WePanel, cPanel-style) without Node. A GitHub Action builds the site into the `deploy` branch, and the hosting account clones that branch and pulls by hand ("Update from Remote").
+- **Hosting:** shared hosting (WePanel, cPanel-style) without Node. A GitHub Action builds the site into the `site/` folder on `main`. The hosting account clones `main`, the domain's document root is `<clone>/site`, and new versions are pulled by hand ("Update from Remote"). WePanel's branch dropdown only shows `main`, so a separate deploy branch didn't work.
 - **Repo:** public, `RichardSalz/aivalidator-website`.
 
 ## Deferred to a later session
