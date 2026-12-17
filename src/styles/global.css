@@ -53,19 +53,19 @@
 /* Light parchment theme for long-form reading (guide chapters, articles).
    Links are bronze, not the dark-theme gold, which has too little contrast on light. */
 .theme-light {
-  --color-bg: #faf8f3;
-  --color-header: #f1ece0;
-  --color-surface: #f1ece0;
-  --color-surface-strong: #e7e0cf;
-  --color-border: #ddd5c3;
-  --color-border-strong: #8e8a7e;
+  --color-bg: #ece6d8;
+  --color-header: #e3dbc9;
+  --color-surface: #e3dbc9;
+  --color-surface-strong: #d8ceb8;
+  --color-border: #cfc4ad;
+  --color-border-strong: #7a7466;
   --color-ink: #0b1411;
-  --color-ink-muted: #4f5e57;
-  --color-accent: #6e5a2e;
+  --color-ink-muted: #46544d;
+  --color-accent: #66532a;
   --color-accent-strong: #4f4020;
-  --color-accent-soft: #f1e8d2;
-  --color-on-accent: #faf8f3;
-  --color-warn-soft: #f8ebc8;
+  --color-accent-soft: #e6dbbf;
+  --color-on-accent: #ece6d8;
+  --color-warn-soft: #f1e0b4;
   --color-warn-ink: #7a5300;
 
   color-scheme: light;
