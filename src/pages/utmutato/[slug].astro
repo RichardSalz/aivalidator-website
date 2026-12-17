@@ -74,66 +74,68 @@ const jsonLd = [
       </div>
     </header>
 
-    <div class="container body">
-      {
-        data.placeholder ? (
-          <div class="placeholder">
-            <h2>{t('guide.placeholder.title')}</h2>
-            <p>{t('guide.placeholder.body')}</p>
-            <p>
-              <a href="/utmutato/" class="button button--secondary">
-                {t('guide.back')}
-              </a>
-            </p>
-          </div>
-        ) : (
-          <div class="prose">
-            <Content />
-          </div>
-        )
-      }
-
-      <div class="prose">
-        <SourceList sources={data.sources} />
-
+    <div class="theme-light reading">
+      <div class="container body">
         {
-          data.changelog.length > 0 && (
-            <section class="changelog" aria-labelledby="changelog-heading">
-              <h2 id="changelog-heading">{t('guide.changelog')}</h2>
-              <ul>
-                {data.changelog.map((c) => (
-                  <li>
-                    <time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        <p class="disclaimer muted">{t('disclaimer.short')}</p>
-      </div>
-
-      <nav class="pager" aria-label={t('guide.title')}>
-        {
-          prev ? (
-            <a href={guideHref(prev)} class="pager-link">
-              <span class="muted">← {t('guide.prev')}</span>
-              <span>{prev.data.title}</span>
-            </a>
+          data.placeholder ? (
+            <div class="placeholder">
+              <h2>{t('guide.placeholder.title')}</h2>
+              <p>{t('guide.placeholder.body')}</p>
+              <p>
+                <a href="/utmutato/" class="button button--secondary">
+                  {t('guide.back')}
+                </a>
+              </p>
+            </div>
           ) : (
-            <span />
+            <div class="prose">
+              <Content />
+            </div>
           )
         }
-        {
-          next && (
-            <a href={guideHref(next)} class="pager-link pager-link--next">
-              <span class="muted">{t('guide.next')} →</span>
-              <span>{next.data.title}</span>
-            </a>
-          )
-        }
-      </nav>
+
+        <div class="prose">
+          <SourceList sources={data.sources} />
+
+          {
+            data.changelog.length > 0 && (
+              <section class="changelog" aria-labelledby="changelog-heading">
+                <h2 id="changelog-heading">{t('guide.changelog')}</h2>
+                <ul>
+                  {data.changelog.map((c) => (
+                    <li>
+                      <time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <p class="disclaimer muted">{t('disclaimer.short')}</p>
+        </div>
+
+        <nav class="pager" aria-label={t('guide.title')}>
+          {
+            prev ? (
+              <a href={guideHref(prev)} class="pager-link">
+                <span class="muted">← {t('guide.prev')}</span>
+                <span>{prev.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next && (
+              <a href={guideHref(next)} class="pager-link pager-link--next">
+                <span class="muted">{t('guide.next')} →</span>
+                <span>{next.data.title}</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
     </div>
   </article>
 </Base>

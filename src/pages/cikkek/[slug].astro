@@ -35,52 +35,65 @@ const jsonLd = [
 ---
 
 <Base title={data.title} description={data.description} jsonLd={jsonLd}>
-  <article class="container article">
-    <a href="/cikkek/" class="back">← {t('articles.back')}</a>
-    <div class="meta">
-      <span class="badge">{t(`articles.type.${data.type}` as StringKey)}</span>
-      {data.type !== 'news' && <span class="badge badge--accent">{t('articles.ourView')}</span>}
-      <span class="muted">
-        {t('articles.published')}: <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-      </span>
-      {
-        data.updated && (
+  <article>
+    <header class="article-header">
+      <div class="container">
+        <a href="/cikkek/" class="back">← {t('articles.back')}</a>
+        <div class="meta">
+          <span class="badge">{t(`articles.type.${data.type}` as StringKey)}</span>
+          {data.type !== 'news' && <span class="badge badge--accent">{t('articles.ourView')}</span>}
           <span class="muted">
-            {t('articles.updated')}: <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time>
+            {t('articles.published')}: <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
           </span>
-        )
-      }
-    </div>
-    <h1>{data.title}</h1>
-    <p class="lead">{data.description}</p>
+          {
+            data.updated && (
+              <span class="muted">
+                {t('articles.updated')}: <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time>
+              </span>
+            )
+          }
+        </div>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.description}</p>
+      </div>
+    </header>
 
-    <div class="prose">
-      <Content />
+    <div class="theme-light">
+      <div class="container body">
+        <div class="prose">
+          <Content />
 
-      {
-        related.length > 0 && (
-          <aside class="related">
-            <h2>{t('articles.relatedGuide')}</h2>
-            <ul>
-              {related.map((m) => (
-                <li>
-                  <a href={guideHref(m)}>{m.data.title}</a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )
-      }
+          {
+            related.length > 0 && (
+              <aside class="related">
+                <h2>{t('articles.relatedGuide')}</h2>
+                <ul>
+                  {related.map((m) => (
+                    <li>
+                      <a href={guideHref(m)}>{m.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )
+          }
 
-      <SourceList sources={data.sources} />
-      <p class="note muted">{t('articles.ourViewNote')}</p>
+          <SourceList sources={data.sources} />
+          <p class="note muted">{t('articles.ourViewNote')}</p>
+        </div>
+      </div>
     </div>
   </article>
 </Base>
 
 <style>
-  .article {
-    padding-block: var(--space-6) var(--space-8);
+  .article-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .body {
+    padding-block: var(--space-7) var(--space-8);
   }
   .back {
     display: inline-block;
@@ -101,7 +114,7 @@ const jsonLd = [
     font-size: var(--text-2xl);
   }
   .lead {
-    margin-bottom: var(--space-6);
+    margin-bottom: 0;
   }
   .related {
     margin-top: var(--space-6);
